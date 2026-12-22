@@ -12,6 +12,12 @@ songs = [
     ("Song 3", folder / "song3.mp3")
 ]
 
+saved_songs = folder / "added_songs.txt"
+if saved_songs.exists():
+    for saved_path in saved_songs.read_text(encoding="utf-8").splitlines():
+        path = Path(saved_path)
+        songs.append((path.stem, path))
+
 
 class MusicPlayer:
     def __init__(self, window):
@@ -83,6 +89,8 @@ class MusicPlayer:
             path = Path(file)
             songs.append((path.stem, path))
             self.listbox.insert(tk.END, path.stem)
+            with saved_songs.open("a", encoding="utf-8") as file_list:
+                file_list.write(str(path) + "\n")
 
     def close(self):
         pygame.mixer.music.stop()
